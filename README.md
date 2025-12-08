@@ -18,11 +18,21 @@ GitHub Action to split test files based on JUnit XML reports, as [`circleci test
 - `total`
     - Total count of test nodes.
     - e.g. `4`
+- `working-directory`
+    - Working directory to run the action.
+    - optional
+    - default: `.`
+    - e.g. `path/to/app`
+- `architecture`
+    - CPU architecture for `mtsmfm/split-test` binary.
+    - optional
+    - default: `x86_64`
+    - e.g. `aarch64`
 
 ### Outputs
 
 - `paths`
-    - Paths of test files in a space-separated string.
+    - Relative paths of test files in a space-separated string.
     - e.g. `spec/models/user_spec.rb spec/models/post_spec.rb`
 
 ### Example
