@@ -4,39 +4,6 @@ GitHub Action to split test files based on JUnit XML reports, as [`circleci test
 
 ## Usage
 
-### Inputs
-
-- `reports`
-    - Path to directory where JUnit XML reports are stored.
-    - e.g. `tmp/junit-xml-reports`
-- `glob`
-    - Glob pattern to search test files.
-    - e.g. `spec/**/*_spec.rb`
-- `index`
-    - 0-based index of test node.
-    - e.g. `0`
-- `total`
-    - Total count of test nodes.
-    - e.g. `4`
-- `working-directory`
-    - Working directory to run the action.
-    - optional
-    - default: `.`
-    - e.g. `path/to/app`
-- `architecture`
-    - CPU architecture for `mtsmfm/split-test` binary.
-    - optional
-    - default: `x86_64`
-    - e.g. `aarch64`
-
-### Outputs
-
-- `paths`
-    - Relative paths of test files in a space-separated string.
-    - e.g. `spec/models/user_spec.rb spec/models/post_spec.rb`
-
-### Example
-
 Here is a full example that runs tests in 4 nodes.
 
 ```yaml
@@ -89,6 +56,45 @@ jobs:
         name: junit-xml-reports
         path: tmp/junit-xml-reports
 ```
+
+## Inputs
+
+- `reports`
+  - Path to directory where JUnit XML reports are stored.
+  - Required
+  - Example: `tmp/junit-xml-reports`
+- `glob`
+  - Glob pattern to search test files. Multiple patterns can be specified, one per line.
+  - Required
+  - Example: `spec/**/*_spec.rb`
+  - Example with multiple patterns:
+    ```yaml
+    glob: |
+      spec/**/*_spec.rb
+      packages/*/spec/**/*_spec.rb
+    ```
+- `index`
+  - 0-based index of test node.
+  - Required
+  - Example: `0`
+- `total`
+  - Total count of test nodes.
+  - Required
+  - Example: `4`
+- `working-directory`
+  - Working directory to run the action.
+  - Default: `.`
+  - Example: `path/to/app`
+- `architecture`
+  - CPU architecture for `mtsmfm/split-test` binary.
+  - Default: `x86_64`
+  - Example: `aarch64`
+
+## Outputs
+
+- `paths`
+  - Relative paths of test files in a space-separated string.
+  - Example: `spec/models/user_spec.rb spec/models/post_spec.rb`
 
 ## Acknowledgement
 
